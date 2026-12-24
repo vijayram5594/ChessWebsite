@@ -1,0 +1,893 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Aurelia Chess Academy — Classical Grandmaster Training</title>
+  <meta
+    name="description"
+    content="Aurelia Chess Academy offers private Grandmaster mentorship, classical calculation cohorts, and tournament preparation in Bengaluru and live online worldwide."
+  />
+  <link
+    rel="icon"
+    type="image/svg+xml"
+    href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 36 36'%3E%3Crect width='36' height='36' rx='6' fill='%230f0d0b'/%3E%3Cpath d='M18 4.5v5.5M15.5 7.2h5M12.5 14.5c0-2.6 2.3-4.3 5.5-4.3s5.5 1.7 5.5 4.3c0 2.2-1.6 3.7-2.2 6l1.2 5h-9l1.2-5c-.6-2.3-2.2-3.8-2.2-6zM10.5 25.5h15M9.5 29h17' stroke='%23c5a059' stroke-width='1.5' fill='none' stroke-linecap='square'/%3E%3C/svg%3E"
+  />
+
+  <!-- Typography: Cormorant Garamond, Plus Jakarta Sans & JetBrains Mono -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400;1,500&family=JetBrains+Mono:wght@400;500&family=Plus+Jakarta+Sans:wght@300;400;500;600&display=swap"
+    rel="stylesheet"
+  />
+
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <!-- ====================================================================
+       Navigation
+       ==================================================================== -->
+  <header class="site-header" id="site-header">
+    <div class="container header-inner">
+      <a href="#top" class="brand" id="brand-logo" aria-label="Aurelia Chess Academy Home">
+        <svg class="brand-mark" viewBox="0 0 36 36" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+          <path d="M18 3.5V9.5M15 6.5H21" stroke="currentColor" stroke-width="1.35" stroke-linecap="square"/>
+          <path d="M12.5 14C12.5 11.2 14.9 9.5 18 9.5C21.1 9.5 23.5 11.2 23.5 14C23.5 16.4 21.8 18 21.2 20.5L22.5 26H13.5L14.8 20.5C14.2 18 12.5 16.4 12.5 14Z" stroke="currentColor" stroke-width="1.35"/>
+          <path d="M10.5 26H25.5M9 29.5H27M11 32.5H25" stroke="currentColor" stroke-width="1.35" stroke-linecap="square"/>
+        </svg>
+        <span class="brand-text">
+          <span class="brand-name">AURELIA</span>
+          <span class="brand-sub">Chess Academy</span>
+        </span>
+      </a>
+
+      <nav aria-label="Primary Navigation">
+        <ul class="nav-links">
+          <li><a href="#philosophy">Philosophy</a></li>
+          <li><a href="#programs">Programs</a></li>
+          <li><a href="#daily-study">Daily Study</a></li>
+          <li><a href="#faculty">Faculty</a></li>
+          <li><a href="#salon">The Salon</a></li>
+        </ul>
+      </nav>
+
+      <div class="header-actions">
+        <button
+          type="button"
+          class="btn btn--outline-brass"
+          id="nav-book-btn"
+          data-open-booking
+        >
+          Book Evaluation
+        </button>
+        <button
+          type="button"
+          class="menu-toggle"
+          id="menu-toggle"
+          aria-label="Toggle menu"
+          aria-expanded="false"
+          aria-controls="mobile-drawer"
+        >
+          <span></span>
+          <span></span>
+          <span></span>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <!-- Mobile Navigation Drawer -->
+  <div class="mobile-drawer" id="mobile-drawer" aria-hidden="true">
+    <a href="#philosophy" class="mobile-nav-link">Philosophy</a>
+    <a href="#programs" class="mobile-nav-link">Programs</a>
+    <a href="#daily-study" class="mobile-nav-link">Daily Study</a>
+    <a href="#faculty" class="mobile-nav-link">Faculty</a>
+    <a href="#salon" class="mobile-nav-link">The Salon</a>
+    <button type="button" class="btn btn--primary" data-open-booking id="mobile-book-btn">
+      Book Evaluation
+    </button>
+  </div>
+
+  <main id="top">
+    <!-- ==================================================================
+         Hero Section
+         ================================================================== -->
+    <section class="hero" aria-labelledby="hero-heading">
+      <div class="hero-media">
+        <img
+          src="assets/hero-chess.jpg"
+          alt="Hand-carved Staunton ebony and boxwood chess pieces illuminated by golden chiaroscuro light on a dark walnut board"
+        />
+      </div>
+      <div class="hero-scrim" aria-hidden="true"></div>
+
+      <div class="container hero-content">
+        <div class="hero-text">
+          <span class="eyebrow">Bengaluru · Online Worldwide · Est. 2016</span>
+          <h1 class="hero-title" id="hero-heading">
+            Mastery begins<br />
+            <em>before the first move.</em>
+          </h1>
+          <p class="hero-desc">
+            A private chess conservatory led by titled Grandmasters and International
+            Masters. We cultivate deep positional judgment, disciplined calculation,
+            and quiet composure across every phase of the game.
+          </p>
+          <div class="hero-cta-group">
+            <button
+              type="button"
+              class="btn btn--primary"
+              id="hero-book-btn"
+              data-open-booking
+            >
+              Reserve a Private Evaluation
+            </button>
+            <a href="#programs" class="btn--ghost-link" id="hero-explore-link">
+              Explore Curriculum <span class="arrow" aria-hidden="true">→</span>
+            </a>
+          </div>
+        </div>
+      </div>
+
+      <div class="hero-metrics">
+        <div class="container">
+          <div class="metrics-grid">
+            <div class="metric-item">
+              <span class="metric-value">14</span>
+              <span class="metric-label">Titled GM &amp; IM Mentors</span>
+            </div>
+            <div class="metric-item">
+              <span class="metric-value">42</span>
+              <span class="metric-label">National &amp; FIDE Medalists</span>
+            </div>
+            <div class="metric-item">
+              <span class="metric-value">1 : 4</span>
+              <span class="metric-label">Maximum Cohort Ratio</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================================================================
+         Philosophy & Heritage (Aged Ivory)
+         ================================================================== -->
+    <section class="philosophy surface-ivory" id="philosophy" aria-labelledby="philosophy-heading">
+      <div class="container">
+        <div class="philosophy-grid">
+          <div class="reveal">
+            <span class="eyebrow eyebrow--dark">Our Pedagogy</span>
+            <h2 class="manifesto-quote" id="philosophy-heading">
+              Engines calculate millions of lines. We teach minds to discern the
+              <em>one move that matters.</em>
+            </h2>
+            <p class="philosophy-copy">
+              Founded in the quiet tradition of classical chess schools, Aurelia
+              replaces rote opening memorization and frantic blitz with deliberate,
+              annotative study. Every pupil learns to diagnose imbalances, build
+              resilient endgame technique, and think independently over the board.
+            </p>
+
+            <div class="pillars-list">
+              <div class="pillar-row">
+                <span class="pillar-num">01</span>
+                <div>
+                  <h3>Classical Calculation</h3>
+                  <p>
+                    Structured candidate-move discipline, visualization exercises, and
+                    blindfold reasoning practiced without engine assistance.
+                  </p>
+                </div>
+              </div>
+              <div class="pillar-row">
+                <span class="pillar-num">02</span>
+                <div>
+                  <h3>Endgame Architecture</h3>
+                  <p>
+                    Every cohort begins with pawn structures and rook endings, turning
+                    slight theoretical advantages into clinical conversions.
+                  </p>
+                </div>
+              </div>
+              <div class="pillar-row">
+                <span class="pillar-num">03</span>
+                <div>
+                  <h3>Tournament Composure</h3>
+                  <p>
+                    Annotated post-mortem reviews of your own classical games, time
+                    budgeting protocols, and psychological readiness for critical rounds.
+                  </p>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <div class="philosophy-visual reveal reveal-delay-1">
+            <div class="visual-frame">
+              <img
+                src="assets/chess-details.jpg"
+                alt="Vintage walnut analog chess clock, fountain pen on leather scorebook, and carved ebony knight"
+              />
+            </div>
+            <div class="visual-caption mono-meta">
+              <span>ARCHIVE · NOTEBOOK NO. 08</span>
+              <span>CLASSICAL TIME CONTROL 90+30</span>
+            </div>
+            <blockquote class="visual-note">
+              <p>
+                “To understand chess is not merely to find tactics, but to compose
+                quiet pressure until the position itself concedes.”
+              </p>
+              <cite>GM Raghavendra Rao · Founder</cite>
+            </blockquote>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================================================================
+         Programs & Curriculum (Deep Espresso)
+         ================================================================== -->
+    <section class="programs surface-espresso" id="programs" aria-labelledby="programs-heading">
+      <div class="container">
+        <div class="section-header-row reveal">
+          <div>
+            <span class="eyebrow">The Curriculum</span>
+            <h2 class="section-title" id="programs-heading">
+              Four tracks, calibrated to<br /><em>every stage of mastery.</em>
+            </h2>
+          </div>
+
+          <div class="currency-switch" role="group" aria-label="Display tuition currency">
+            <button
+              type="button"
+              class="currency-btn is-active"
+              data-currency="INR"
+              id="currency-inr"
+            >
+              INR ₹
+            </button>
+            <button
+              type="button"
+              class="currency-btn"
+              data-currency="USD"
+              id="currency-usd"
+            >
+              USD $
+            </button>
+          </div>
+        </div>
+
+        <div class="program-tabs" role="tablist" aria-label="Academy Programs">
+          <button
+            type="button"
+            class="program-tab is-active"
+            role="tab"
+            aria-selected="true"
+            data-program="foundation"
+            id="tab-foundation"
+          >
+            01 · Junior Foundation
+          </button>
+          <button
+            type="button"
+            class="program-tab"
+            role="tab"
+            aria-selected="false"
+            data-program="scholar"
+            id="tab-scholar"
+          >
+            02 · Competitive Scholar
+          </button>
+          <button
+            type="button"
+            class="program-tab"
+            role="tab"
+            aria-selected="false"
+            data-program="grandmaster"
+            id="tab-grandmaster"
+          >
+            03 · Grandmaster Track
+          </button>
+          <button
+            type="button"
+            class="program-tab"
+            role="tab"
+            aria-selected="false"
+            data-program="adult"
+            id="tab-adult"
+          >
+            04 · Private Adult Salon
+          </button>
+        </div>
+
+        <div class="program-showcase" id="program-showcase" role="tabpanel">
+          <div>
+            <div class="program-image-wrap">
+              <img
+                id="program-image"
+                src="assets/youth-training.jpg"
+                alt="Young chess student studying a wooden Staunton board beside an attentive academy mentor"
+              />
+            </div>
+            <div class="program-image-caption">
+              <span id="program-img-tag">INDIRANAGAR &amp; LIVE ONLINE</span>
+              <span id="program-img-code">COHORT · F-101</span>
+            </div>
+          </div>
+
+          <div>
+            <span class="program-detail-eyebrow" id="program-eyebrow">Ages 6 – 11 · Unrated to 1350</span>
+            <h3 class="program-detail-title" id="program-title">Junior Foundation</h3>
+            <p class="program-detail-desc" id="program-desc">
+              A warm, deeply disciplined introduction to the board. Young students build
+              spatial awareness, respect for classical principles, algebraic notation, and
+              calm focus through small-table mentorship.
+            </p>
+
+            <div class="program-specs">
+              <div>
+                <span class="spec-label">Cadence</span>
+                <span class="spec-value" id="program-cadence">2 Sessions / wk</span>
+              </div>
+              <div>
+                <span class="spec-label">Ratio</span>
+                <span class="spec-value" id="program-ratio">1 : 4 Max</span>
+              </div>
+              <div>
+                <span class="spec-label">Format</span>
+                <span class="spec-value" id="program-format">Salon / Live</span>
+              </div>
+            </div>
+
+            <ul class="program-modules" id="program-modules">
+              <li>Piece harmony &amp; opening principles</li>
+              <li>Tactical motifs &amp; pattern recognition</li>
+              <li>Essential checkmates &amp; king safety</li>
+              <li>Guided scorebook &amp; clock etiquette</li>
+            </ul>
+
+            <div class="program-footer-action">
+              <div class="tuition-block">
+                <span class="tuition-amount" id="program-tuition">₹12,500</span>
+                <span class="tuition-period" id="program-period">/ month · term billed</span>
+              </div>
+              <button
+                type="button"
+                class="btn btn--primary"
+                id="program-enquire-btn"
+                data-open-booking
+              >
+                Request Syllabus &amp; Trial
+              </button>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================================================================
+         Interactive Daily Study Board (Aged Ivory)
+         ================================================================== -->
+    <section class="study-section surface-ivory" id="daily-study" aria-labelledby="study-heading">
+      <div class="container">
+        <div class="reveal">
+          <span class="eyebrow eyebrow--dark">Interactive Board</span>
+          <h2 class="section-title" id="study-heading">
+            Test your eye at<br /><em>the Academy study table.</em>
+          </h2>
+          <p class="section-lead">
+            Select a piece directly on the walnut board to play the winning line.
+            Each study is drawn from our weekly faculty seminar notebooks.
+          </p>
+        </div>
+
+        <div class="study-layout">
+          <div class="board-wrap reveal">
+            <div class="board-shell">
+              <div
+                class="chessboard"
+                id="chessboard"
+                role="grid"
+                aria-label="Interactive tactical chess study board"
+              ></div>
+            </div>
+            <div class="board-caption mono-meta">
+              <span id="board-turn-indicator">WHITE TO MOVE</span>
+              <span id="board-orientation-label">VIEW · WHITE</span>
+            </div>
+          </div>
+
+          <div class="study-panel reveal reveal-delay-1">
+            <div class="study-selector" role="tablist" aria-label="Select tactical study">
+              <button
+                type="button"
+                class="study-select-btn is-active"
+                data-puzzle="0"
+                id="puzzle-btn-0"
+              >
+                Study 01
+              </button>
+              <button
+                type="button"
+                class="study-select-btn"
+                data-puzzle="1"
+                id="puzzle-btn-1"
+              >
+                Study 02
+              </button>
+              <button
+                type="button"
+                class="study-select-btn"
+                data-puzzle="2"
+                id="puzzle-btn-2"
+              >
+                Study 03
+              </button>
+            </div>
+
+            <div class="study-meta-row">
+              <span id="study-theme">BACK-RANK TACTIC</span>
+              <span id="study-goal">MATE IN 1</span>
+              <span id="study-rating">EST. 1250</span>
+            </div>
+
+            <h3 class="study-title" id="study-title">The Corridor Mate</h3>
+            <p class="study-prompt" id="study-prompt">
+              Black’s king is sheltered behind its own pawn wall on g7 and h7. Find the
+              single decisive rook thrust that delivers immediate checkmate.
+            </p>
+
+            <div class="study-status" id="study-status" role="status" aria-live="polite">
+              <span class="study-status-title" id="study-status-title">Your Move</span>
+              <span id="study-status-text">
+                Click a White piece to inspect legal squares, then move to solve the study.
+              </span>
+            </div>
+
+            <div class="study-log-wrap">
+              <span>NOTATION</span>
+              <span class="study-log-moves" id="study-log-moves">—</span>
+            </div>
+
+            <div class="study-controls">
+              <button type="button" class="study-ctrl-btn" id="study-hint-btn">Hint</button>
+              <button type="button" class="study-ctrl-btn" id="study-reset-btn">Reset</button>
+              <button type="button" class="study-ctrl-btn" id="study-flip-btn">Flip Board</button>
+              <button type="button" class="study-ctrl-btn study-ctrl-btn--primary" id="study-solution-btn">
+                Reveal Solution
+              </button>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================================================================
+         Distinguished Faculty (Warm Obsidian)
+         ================================================================== -->
+    <section class="faculty surface-dark" id="faculty" aria-labelledby="faculty-heading">
+      <div class="container">
+        <div class="reveal">
+          <span class="eyebrow">The Faculty</span>
+          <h2 class="section-title" id="faculty-heading">
+            Mentored by minds who have<br /><em>competed at the summit.</em>
+          </h2>
+          <p class="section-lead">
+            Our resident Grandmasters and International Masters remain active theorists,
+            authors, and Olympiad coaches—limiting their roster to preserve genuine depth.
+          </p>
+        </div>
+
+        <div class="faculty-grid">
+          <button
+            type="button"
+            class="faculty-card reveal"
+            data-faculty="rao"
+            id="faculty-card-rao"
+          >
+            <div class="faculty-portrait">
+              <img
+                src="assets/gm-lead.jpg"
+                alt="Portrait of Grandmaster Raghavendra Rao seated beside a wooden chessboard in a library"
+              />
+            </div>
+            <div class="faculty-info">
+              <div class="faculty-top-row">
+                <span class="faculty-title-tag">Grandmaster</span>
+                <span class="faculty-rating">PEAK FIDE 2612</span>
+              </div>
+              <h3 class="faculty-name">Raghavendra Rao</h3>
+              <p class="faculty-role">Founder &amp; Chief Strategist · Olympiad Coach</p>
+              <span class="faculty-link">Read Dossier <span aria-hidden="true">→</span></span>
+            </div>
+          </button>
+
+          <button
+            type="button"
+            class="faculty-card reveal reveal-delay-1"
+            data-faculty="deshmukh"
+            id="faculty-card-deshmukh"
+          >
+            <div class="faculty-portrait">
+              <img
+                src="assets/gm-wgm.jpg"
+                alt="Portrait of Woman Grandmaster Ananya Deshmukh studying a rosewood chessboard"
+              />
+            </div>
+            <div class="faculty-info">
+              <div class="faculty-top-row">
+                <span class="faculty-title-tag">Woman Grandmaster</span>
+                <span class="faculty-rating">PEAK FIDE 2394</span>
+              </div>
+              <h3 class="faculty-name">Ananya Deshmukh</h3>
+              <p class="faculty-role">Head of Calculation &amp; Youth Development</p>
+              <span class="faculty-link">Read Dossier <span aria-hidden="true">→</span></span>
+            </div>
+          </button>
+
+          <button
+            type="button"
+            class="faculty-card reveal reveal-delay-2"
+            data-faculty="lindholm"
+            id="faculty-card-lindholm"
+          >
+            <div class="faculty-portrait">
+              <img
+                src="assets/im-specialist.jpg"
+                alt="Portrait of International Master Henrik Lindholm seated by an antique chess clock"
+              />
+            </div>
+            <div class="faculty-info">
+              <div class="faculty-top-row">
+                <span class="faculty-title-tag">International Master</span>
+                <span class="faculty-rating">PEAK FIDE 2488</span>
+              </div>
+              <h3 class="faculty-name">Henrik Lindholm</h3>
+              <p class="faculty-role">Senior Endgame Director · Visiting Fellow</p>
+              <span class="faculty-link">Read Dossier <span aria-hidden="true">→</span></span>
+            </div>
+          </button>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================================================================
+         The Salon Feature
+         ================================================================== -->
+    <section class="salon" id="salon" aria-labelledby="salon-heading">
+      <div class="salon-bg">
+        <img
+          src="assets/academy-salon.jpg"
+          alt="Warm timber interior of the Aurelia Chess Salon with brass reading lamps and leather armchairs"
+        />
+      </div>
+      <div class="salon-scrim" aria-hidden="true"></div>
+
+      <div class="container salon-content">
+        <div class="salon-grid">
+          <div class="reveal">
+            <span class="eyebrow">Indiranagar, Bengaluru</span>
+            <h2 class="section-title" id="salon-heading">
+              A quiet sanctuary built<br /><em>for uninterrupted thought.</em>
+            </h2>
+            <p class="section-lead">
+              Steps from the tree-lined avenues of Indiranagar, our flagship salon houses
+              weighted ebony DGT boards, three soundproof analysis suites, and a curated
+              1,200-volume library of classic tournament monographs.
+            </p>
+          </div>
+
+          <div class="salon-schedule reveal reveal-delay-1" aria-label="Weekly Salon Schedule">
+            <div class="schedule-row">
+              <span class="schedule-event">Endgame Colloquium</span>
+              <span class="schedule-time">Wed · 18:30 IST</span>
+            </div>
+            <div class="schedule-row">
+              <span class="schedule-event">Friday Classical Analysis</span>
+              <span class="schedule-time">Fri · 17:00 IST</span>
+            </div>
+            <div class="schedule-row">
+              <span class="schedule-event">Sunday FIDE Round-Robin</span>
+              <span class="schedule-time">Sun · 09:30 IST</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================================================================
+         Perspectives / Testimonials (Aged Ivory)
+         ================================================================== -->
+    <section class="testimonials surface-ivory" aria-labelledby="testimonials-heading">
+      <div class="container">
+        <div class="reveal">
+          <span class="eyebrow eyebrow--dark">Perspectives</span>
+          <h2 class="section-title" id="testimonials-heading">
+            Words from pupils &amp;<br /><em>their families.</em>
+          </h2>
+        </div>
+
+        <div class="quotes-grid">
+          <figure class="quote-item reveal">
+            <blockquote class="quote-text">
+              “Within eighteen months, my son stopped playing impulsive sacrifices and
+              began explaining pawn structures like a historian. His patience carries
+              far beyond the chessboard.”
+            </blockquote>
+            <figcaption>
+              <div class="quote-author">Meenakshi Subramanian</div>
+              <div class="quote-meta">Parent · U-13 State Silver Medalist</div>
+            </figcaption>
+          </figure>
+
+          <figure class="quote-item reveal reveal-delay-1">
+            <blockquote class="quote-text">
+              “Henrik’s endgame notebooks alone added two hundred points to my classical
+              rating. Aurelia is the rarest kind of school: utterly rigorous, never rushed.”
+            </blockquote>
+            <figcaption>
+              <div class="quote-author">Arjun Kulkarni</div>
+              <div class="quote-meta">Private Salon · 1520 → 1960 FIDE</div>
+            </figcaption>
+          </figure>
+
+          <figure class="quote-item reveal reveal-delay-2">
+            <blockquote class="quote-text">
+              “Post-game analysis with GM Rao completely changed how I view critical
+              moments. I earned my final IM norm after our spring preparation camp.”
+            </blockquote>
+            <figcaption>
+              <div class="quote-author">Kavya Nair</div>
+              <div class="quote-meta">Grandmaster Track · 1890 → 2410 FIDE</div>
+            </figcaption>
+          </figure>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================================================================
+         Final CTA Band
+         ================================================================== -->
+    <section class="cta-band" aria-labelledby="cta-heading">
+      <div class="container">
+        <div class="cta-inner reveal">
+          <span class="eyebrow">Private Admissions · Term I</span>
+          <h2 class="cta-title" id="cta-heading">
+            Begin with a conversation<br /><em>over the board.</em>
+          </h2>
+          <p class="cta-copy">
+            Every enrollment starts with a complimentary 30-minute diagnostic game and
+            written placement dossier prepared by our coaching faculty.
+          </p>
+          <div class="cta-actions">
+            <button
+              type="button"
+              class="btn btn--primary"
+              id="footer-book-btn"
+              data-open-booking
+            >
+              Book Diagnostic Evaluation
+            </button>
+            <a href="#daily-study" class="btn btn--outline-light">
+              Try a Daily Study
+            </a>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- ====================================================================
+       Footer
+       ==================================================================== -->
+  <footer class="site-footer">
+    <div class="container">
+      <div class="footer-grid">
+        <div>
+          <a href="#top" class="brand" aria-label="Aurelia Chess Academy">
+            <svg class="brand-mark" viewBox="0 0 36 36" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+              <path d="M18 3.5V9.5M15 6.5H21" stroke="currentColor" stroke-width="1.35" stroke-linecap="square"/>
+              <path d="M12.5 14C12.5 11.2 14.9 9.5 18 9.5C21.1 9.5 23.5 11.2 23.5 14C23.5 16.4 21.8 18 21.2 20.5L22.5 26H13.5L14.8 20.5C14.2 18 12.5 16.4 12.5 14Z" stroke="currentColor" stroke-width="1.35"/>
+              <path d="M10.5 26H25.5M9 29.5H27M11 32.5H25" stroke="currentColor" stroke-width="1.35" stroke-linecap="square"/>
+            </svg>
+            <span class="brand-text">
+              <span class="brand-name">AURELIA</span>
+              <span class="brand-sub">Chess Academy</span>
+            </span>
+          </a>
+          <p class="footer-tagline">
+            Classical Grandmaster mentorship in the heart of Bengaluru and live online
+            across IST, GMT, and EST time zones.
+          </p>
+        </div>
+
+        <div>
+          <h3 class="footer-heading">Academy</h3>
+          <ul class="footer-list">
+            <li><a href="#philosophy">Pedagogy</a></li>
+            <li><a href="#programs">Curriculum Tracks</a></li>
+            <li><a href="#faculty">Resident Faculty</a></li>
+            <li><a href="#daily-study">Daily Study Table</a></li>
+          </ul>
+        </div>
+
+        <div>
+          <h3 class="footer-heading">The Salon</h3>
+          <ul class="footer-list">
+            <li>12th Main Road, Indiranagar</li>
+            <li>Bengaluru 560038, India</li>
+            <li>Tue – Sun · 09:30 – 20:30</li>
+          </ul>
+        </div>
+
+        <div>
+          <h3 class="footer-heading">Admissions</h3>
+          <ul class="footer-list">
+            <li><a href="mailto:admissions@aureliachess.com">admissions@aureliachess.com</a></li>
+            <li>+91 80 4128 0940</li>
+            <li>
+              <button
+                type="button"
+                data-open-booking
+                style="color: var(--brass-bright); text-align: left; font-size: 0.88rem; margin-top: 0.2rem;"
+              >
+                Schedule Evaluation →
+              </button>
+            </li>
+          </ul>
+        </div>
+      </div>
+
+      <div class="footer-bottom">
+        <span>© 2026 Aurelia Chess Academy. All rights reserved.</span>
+        <span class="mono-meta">FIDE-ALIGNED CURRICULUM · EST. 2016</span>
+      </div>
+    </div>
+  </footer>
+
+  <!-- ====================================================================
+       Modal: Private Evaluation Booking
+       ==================================================================== -->
+  <div
+    class="modal-backdrop"
+    id="booking-modal"
+    role="dialog"
+    aria-modal="true"
+    aria-labelledby="booking-modal-title"
+    aria-hidden="true"
+  >
+    <div class="modal-dialog">
+      <button type="button" class="modal-close" id="booking-close-btn" aria-label="Close dialog">
+        <svg width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5">
+          <path d="M3 3l10 10M13 3L3 13" />
+        </svg>
+      </button>
+
+      <div id="booking-form-view">
+        <span class="eyebrow eyebrow--dark">Private Admissions</span>
+        <h2 class="modal-title" id="booking-modal-title">Book a Diagnostic Evaluation</h2>
+        <p class="modal-subtitle">
+          A complimentary 30-minute assessment over the board or live online, followed
+          by a tailored curriculum recommendation.
+        </p>
+
+        <form class="booking-form" id="booking-form" novalidate>
+          <div class="form-field">
+            <label for="book-name">Student Full Name</label>
+            <input type="text" id="book-name" name="name" placeholder="e.g., Rohan Mehta" required />
+          </div>
+          <div class="form-field">
+            <label for="book-email">Email Address</label>
+            <input type="email" id="book-email" name="email" placeholder="rohan@example.com" required />
+          </div>
+          <div class="form-field">
+            <label for="book-track">Preferred Track</label>
+            <select id="book-track" name="track">
+              <option value="Junior Foundation">Junior Foundation · Ages 6–11</option>
+              <option value="Competitive Scholar">Competitive Scholar · 1300+</option>
+              <option value="Grandmaster Track">Grandmaster Track · 1850+</option>
+              <option value="Private Adult Salon">Private Adult Salon</option>
+            </select>
+          </div>
+          <div class="form-field">
+            <label for="book-format">Session Format</label>
+            <select id="book-format" name="format">
+              <option value="In-Person (Bengaluru Salon)">In-Person · Indiranagar</option>
+              <option value="Live Online (Worldwide)">Live Online · Worldwide</option>
+            </select>
+          </div>
+          <div class="form-field">
+            <label for="book-rating">Current Rating</label>
+            <input type="text" id="book-rating" name="rating" placeholder="e.g., Unrated or 1540 FIDE" />
+          </div>
+          <div class="form-field">
+            <label for="book-mentor">Mentor Preference (Optional)</label>
+            <select id="book-mentor" name="mentor">
+              <option value="Faculty Assignment">Best Faculty Match</option>
+              <option value="GM Raghavendra Rao">GM Raghavendra Rao</option>
+              <option value="WGM Ananya Deshmukh">WGM Ananya Deshmukh</option>
+              <option value="IM Henrik Lindholm">IM Henrik Lindholm</option>
+            </select>
+          </div>
+          <div class="form-field form-field--full">
+            <label for="book-notes">Goals or Recent Tournament Notes</label>
+            <textarea id="book-notes" name="notes" placeholder="Share current playing cadence, upcoming tournaments, or preferred timings."></textarea>
+          </div>
+
+          <div class="form-error" id="booking-error" role="alert"></div>
+
+          <div class="form-field--full">
+            <button type="submit" class="btn btn--primary" style="width: 100%;" id="booking-submit-btn">
+              Confirm Evaluation Request
+            </button>
+          </div>
+        </form>
+      </div>
+
+      <div id="booking-success-view" class="booking-success" hidden>
+        <span class="eyebrow eyebrow--dark" style="justify-content: center;">Request Received</span>
+        <h2 class="modal-title" style="margin-top: 0.9rem;">Your evaluation awaits.</h2>
+        <p class="modal-subtitle" style="max-width: 44ch; margin-inline: auto;">
+          Thank you, <strong id="confirm-name">Guest</strong>. Our Admissions Secretary
+          will send available time slots for <span id="confirm-track">Junior Foundation</span>
+          to <span id="confirm-email">your inbox</span> within 24 hours.
+        </p>
+        <div class="booking-ref" id="confirm-ref">AUR-2026-841</div>
+        <div style="margin-top: 2rem;">
+          <button type="button" class="btn btn--outline-dark" id="booking-done-btn">
+            Return to Academy
+          </button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ====================================================================
+       Modal: Faculty Dossier
+       ==================================================================== -->
+  <div
+    class="modal-backdrop"
+    id="faculty-modal"
+    role="dialog"
+    aria-modal="true"
+    aria-labelledby="dossier-name"
+    aria-hidden="true"
+  >
+    <div class="modal-dialog modal-dialog--wide">
+      <button type="button" class="modal-close" id="faculty-close-btn" aria-label="Close dossier">
+        <svg width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5">
+          <path d="M3 3l10 10M13 3L3 13" />
+        </svg>
+      </button>
+
+      <div class="dossier-grid">
+        <div class="dossier-photo">
+          <img id="dossier-img" src="assets/gm-lead.jpg" alt="" />
+        </div>
+        <div class="dossier-body">
+          <span class="eyebrow eyebrow--dark" id="dossier-title">Grandmaster · FIDE 2612</span>
+          <h2 class="modal-title" id="dossier-name">Raghavendra Rao</h2>
+          <p class="dossier-bio" id="dossier-bio"></p>
+
+          <ul class="dossier-list" id="dossier-list"></ul>
+
+          <div style="margin-top: auto; padding-top: 1.75rem;">
+            <button
+              type="button"
+              class="btn btn--primary"
+              id="dossier-request-btn"
+              style="width: 100%;"
+            >
+              Request Mentorship
+            </button>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <script src="script.js"></script>
+</body>
+</html>
